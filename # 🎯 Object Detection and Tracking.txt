@@ -1,0 +1,119 @@
+# 🎯 Object Detection and Tracking
+### CodeAlpha AI Internship — Task 4
+
+Real-time object detection and multi-object tracking using **YOLOv8** and the **SORT** algorithm. Each detected object is assigned a unique tracking ID that persists across frames, with coloured bounding boxes and class labels rendered live.
+
+---
+
+## 🧠 How It Works
+
+```
+Video/Webcam → OpenCV frame
+      ↓
+  YOLOv8 detects objects → [x1, y1, x2, y2, confidence, class]
+      ↓
+  SORT tracker assigns & maintains Track IDs across frames
+      ↓
+  Draw boxes + labels + IDs → Display / Save
+```
+
+| Component | Role |
+|-----------|------|
+| **YOLOv8** | Detects objects in each frame (bounding box + class + confidence) |
+| **SORT** | Kalman filter + Hungarian algorithm to track objects across frames |
+| **OpenCV** | Reads video input, renders output, handles display |
+
+---
+
+## 🗂️ Project Structure
+
+```
+CodeAlpha_ObjectDetection/
+├── main.py            # Main pipeline: detection + tracking + display
+├── sort.py            # SORT multi-object tracker
+├── requirements.txt   # Python dependencies
+└── README.md
+```
+
+---
+## 🚀 Usage
+
+```bash
+# Webcam (default)
+python main.py
+
+# Video file
+python main.py --source video.mp4
+
+# Set confidence threshold
+python main.py --conf 0.5
+
+# Detect specific classes only (0=person, 2=car, 15=cat...)
+python main.py --classes 0 2
+
+# Save output to output.avi
+python main.py --save
+
+# Combine options
+python main.py --source video.mp4 --conf 0.5 --classes 0 --save
+```
+
+### ⌨️ Live Controls
+
+| Key | Action |
+|-----|--------|
+| `Q` | Quit |
+| `P` | Pause / Resume |
+| `S` | Toggle output video saving |
+
+---
+
+## 📦 Dependencies
+
+| Library | Purpose |
+|---------|---------|
+| `opencv-python` | Video I/O and frame rendering |
+| `ultralytics` | YOLOv8 model |
+| `numpy` | Array operations |
+| `filterpy` | Kalman filter (used by SORT) |
+| `scikit-image` | IoU computation (used by SORT) |
+
+---
+
+## 🏷️ Supported Classes
+
+YOLOv8 is trained on the **COCO dataset** — 80 object classes including:
+
+`person · bicycle · car · motorcycle · airplane · bus · train · truck · boat · traffic light · cat · dog · horse · cow · elephant · bear · chair · laptop · cell phone` and more.
+
+Use `--classes` with the class ID number to filter. Full list: [COCO labels](https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/datasets/coco.yaml)
+
+---
+
+## 🔧 Configuration
+
+| Argument | Default | Description |
+|----------|---------|-------------|
+| `--source` | `0` | Video source (0 = webcam, or file path) |
+| `--model` | `yolov8n.pt` | YOLO model (`n`=nano, `s`=small, `m`=medium) |
+| `--conf` | `0.40` | Minimum detection confidence |
+| `--classes` | all | Filter to specific class IDs |
+| `--save` | off | Save annotated output to `output.avi` |
+| `--no-display` | off | Run headless (no window) |
+
+---
+
+## 🤖 Built With
+
+- [Ultralytics YOLOv8](https://github.com/ultralytics/ultralytics)
+- [SORT — Simple Online and Realtime Tracking](https://github.com/abewley/sort)
+- [OpenCV](https://opencv.org/)
+
+---
+
+Lahmar Nawel
+AI Intern @ CodeAlpha
+
+## 📄 License
+
+This project is part of the CodeAlpha AI Internship program.
